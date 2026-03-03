@@ -1,0 +1,128 @@
+/* ===== FLOATING NAVBAR ===== */
+.floating-navbar {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  max-width: 860px;
+  width: calc(100% - 40px);
+  background: transparent;
+  border-radius: 9999px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+  z-index: 9999;
+  padding: 12px 20px; 
+}
+
+/* ===== LOGO ===== */
+.navbar-logo {
+  height: 34px;
+  cursor: pointer;
+}
+
+/* ===== MENU ===== */
+.navbar-menu {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 10px 10px;
+  list-style: none;
+  margin: 0;
+  padding: 10px 10px;
+  background: transparent;
+  border-radius: 9999px;
+}
+
+/* ===== LINKS ===== */
+.nav-link {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #111827;
+}
+
+.nav-link:hover {
+  color: #1e3a8a;
+}
+
+.nav-link.active {
+  background: #1e3a8a;
+  color: white;
+}
+
+/* ===== DROPDOWN ===== */
+.dropdown {
+  position: relative;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 50px;
+  left: 0;
+  width: 220px;
+  padding: 20px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+.dropdown-menu button {
+  background: transparent;
+  border: none;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  color: #111827;
+  padding: 6px 4px;
+}
+
+.dropdown-menu button:hover {
+  color: #1e3a8a;
+}
+
+/* ===== ACTIONS ===== */
+.navbar-actions {
+  display: flex;
+  align-items: center;
+}
+
+.get-started {
+  padding: 8px 18px;
+  border-radius: 9999px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  background: transparent;
+        border: 2px solid #1e3a8a;
+        color: #1e3a8a;
+}
+
+.get-started:hover {
+  background: #1e3a8a;
+        color: white;
+        transform: translateY(-2px);
+}
+
+/* ===== ANIMATION ===== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
