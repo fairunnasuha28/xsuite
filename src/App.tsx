@@ -13,6 +13,9 @@ import Login from "./components/Login";
 import Contact from "./components/Contact";
 import Dashboard from "./components/Dashboard";
 import User from "./components/User";
+import ManageUsers from "./components/ManageUser";
+import ProductDash from "./components/ProductDash";
+import Subscription from "./components/Subscription";
 
 import "./App.css";
 
@@ -108,6 +111,15 @@ export default function App() {
 
       {/* USER PAGE */}
       <Route path="/user" element={<User />} />
+
+      {/* MANAGE USER PAGE */}
+      <Route path="/manage" element={<ManageUsers/>} />
+
+      {/* PRODUCT DASHBOARD PAGE */}
+      <Route path="/productdash" element={<ProductDash/>} />
+
+      {/* SUBSCRIPTION PAGE */}
+      <Route path="/subscription" element={<Subscription/>} />
 
     </Routes>
 </BrowserRouter>

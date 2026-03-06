@@ -7,8 +7,8 @@ import xmate from "../assets/images/XMate/x_logo_mate_b.png";
 import xtask from "../assets/images/XTask/x_logo_task_b.png"
 import xtrain from "../assets/images/XTrain/x_logo_train_b.png";
 import xtrade from "../assets/images/XTrade/x_logo_trade_b.png";
-import xvision from "../assets/images/XVision/x_logo_vision_b.png"
-import xvoice from "../assets/images/XVoice/x_logo_voice_b.png"
+import xvision from "../assets/images/XVision/x_logo_vision_b.png";
+import xvoice from "../assets/images/XVoice/x_logo_voice_b.png";
 import xsuite from "../assets/images/XSuite/x_logo_suite_b.png";
 
 import { useNavigate } from "react-router-dom";
