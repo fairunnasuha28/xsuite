@@ -301,6 +301,20 @@ export default function Dashboard() {
 
           <div
             className="menu-item"
+            onClick={()=>navigate("/approval")}
+          >
+            Approval
+          </div>
+
+          <div
+            className="menu-item"
+            onClick={()=>navigate("/payment")}
+          >
+            Payment
+          </div>
+
+          <div
+            className="menu-item"
             onClick={()=>navigate("/settings")}
           >
             Settings

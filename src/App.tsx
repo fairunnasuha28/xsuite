@@ -16,6 +16,8 @@ import User from "./components/User";
 import ManageUsers from "./components/ManageUser";
 import ProductDash from "./components/ProductDash";
 import Subscription from "./components/Subscription";
+import Approval from "./components/Approval";
+import Payment from "./components/Payment";
 
 import "./App.css";
 
@@ -120,6 +122,12 @@ export default function App() {
 
       {/* SUBSCRIPTION PAGE */}
       <Route path="/subscription" element={<Subscription/>} />
+
+      {/* APPROVAL PAGE */}
+      <Route path="/approval" element={<Approval/>} />
+
+      {/* PAYMENT PAGE */}
+      <Route path="/payment" element={<Payment/>} />
 
     </Routes>
 </BrowserRouter>

@@ -261,6 +261,20 @@ export default function ProductDash() {
 
           <div
             className="menu-item"
+            onClick={()=>navigate("/approval")}
+          >
+            Approval
+          </div>
+
+          <div
+            className="menu-item"
+            onClick={()=>navigate("/payment")}
+          >
+            Payment
+          </div>
+
+          <div
+            className="menu-item"
             onClick={()=>navigate("/settings")}
           >
             Settings
@@ -272,7 +286,6 @@ export default function ProductDash() {
           >
             Logs
           </div>
-
         </div>
 
         {/* CONTENT */}

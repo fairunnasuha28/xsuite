@@ -7,9 +7,12 @@ export default function Subscription() {
   const navigate = useNavigate();
 
   const [subs,setSubs] = useState([
-    {company:"ABC Sdn Bhd",product:"XAssist",status:"Active",users:45,date:"12 Mar 2026"},
-    {company:"Global Tech",product:"XHR",status:"Active",users:22,date:"9 Mar 2026"},
-    {company:"Nova Digital",product:"XTrade",status:"Pending",users:18,date:"7 Mar 2026"},
+    {company:"ABC Sdn Bhd",product:"XAssist",status:"Active",users:45,date:"12/03/2026"},
+    {company:"Global Tech",product:"XHR",status:"Active",users:22,date:"09/03/2026"},
+    {company:"Nova Digital",product:"XTrade",status:"Pending",users:18,date:"07/03/2026"},
+    {company:"GHI Tech",product:"XMate",status:"Expired",users:18,date:"07/03/2026"},
+    {company:"Siti",product:"XHR",status:"Active",users:1,date:"13/03/2026"},
+    {company:"WHY Enterprise",product:"XForm",status:"Active",users:18,date:"13/03/2026"},
   ]);
 
   const [company,setCompany] = useState("");
@@ -26,7 +29,11 @@ export default function Subscription() {
       product,
       users:Number(users),
       status,
-      date:new Date().toLocaleDateString()
+      date:new Date().toLocaleDateString("en-GB",{
+        day:"2-digit",
+        month:"2-digit",
+        year:"numeric"
+})
     };
 
     setSubs([...subs,newSub]);
@@ -189,6 +196,21 @@ export default function Subscription() {
           background:#f9fafb;
         }
 
+        .status-active{
+          color:#16a34a;  /* green */
+          font-weight:600;
+        }
+
+        .status-pending{
+          color:#ca8a04;  /* yellow */
+          font-weight:600;
+        }
+
+        .status-expired{
+          color:#dc2626;  /* red */
+          font-weight:600;
+        }
+
       `}</style>
 
       <div className="layout">
@@ -255,9 +277,35 @@ export default function Subscription() {
               >
               Subscription
               </div>
-
             </div>
+          </div>
 
+          <div
+            className="menu-item"
+            onClick={()=>navigate("/approval")}
+          >
+            Approval
+          </div>
+
+          <div
+            className="menu-item"
+            onClick={()=>navigate("/payment")}
+          >
+            Payment
+          </div>
+
+          <div
+            className="menu-item"
+            onClick={()=>navigate("/settings")}
+          >
+            Settings
+          </div>
+
+          <div
+            className="menu-item"
+            onClick={()=>navigate("/logs")}
+          >
+            Logs
           </div>
 
         </div>
@@ -303,21 +351,32 @@ export default function Subscription() {
             required
             />
 
-            <input
-            type="text"
-            placeholder="Product"
+            <select
             value={product}
             onChange={(e)=>setProduct(e.target.value)}
             required
-            />
+            >
+            <option value="">Select Product</option>
+            <option value="XAssist">XAssist</option>
+            <option value="XDigital">XDigital</option>
+            <option value="XForm">XForm</option>
+            <option value="XHR">XHR</option>
+            <option value="XLegal">XLegal</option>
+            <option value="XMate">XMate</option>
+            <option value="XTask">XTask</option>
+            <option value="XTrade">XTrade</option> 
+            <option value="XTrain">XTrain</option>
+            <option value="XVoice">XVoice</option>
+            </select>
 
-            <input
-            type="number"
-            placeholder="Users"
+            <select
             value={users}
             onChange={(e)=>setUsers(e.target.value)}
             required
-            />
+            >
+            <option value="1">User</option>
+            <option value="2">Staff</option>
+            </select>
 
             <select
             value={status}
@@ -357,7 +416,17 @@ export default function Subscription() {
                   <td>{s.company}</td>
                   <td>{s.product}</td>
                   <td>{s.users}</td>
-                  <td>{s.status}</td>
+                  <td
+                    className={
+                      s.status === "Active"
+                        ? "status-active"
+                        : s.status === "Pending"
+                        ? "status-pending"
+                        : "status-expired"
+                    }
+                  >
+                    {s.status}
+                  </td>
                   <td>{s.date}</td>
                 </tr>
               ))}
